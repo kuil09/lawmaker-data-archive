@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "kind": "limited-pilot-sample",
+  "coverage": "제439회 제14차 본회의 중 안건 3건, 의원 3명의 표결만 포함. 전체 출석·표결 집계가 아닙니다.",
+  "date": "2026-12-02",
+  "assemblyNo": 22,
+  "source": {
+    "repository": "kuil09/lawmaker-monitor-data",
+    "commit": "ad7f0c0ae6063cd1adf7478df3fa624f5c1e3dd2",
+    "snapshotId": "2026-12-10T10-07-11-049Z",
+    "files": [
+      "exports/member_activity_calendar_members/WI719547.json",
+      "exports/member_activity_calendar_members/04T3751T.json",
+      "exports/member_activity_calendar_members/TCP9838Y.json"
+    ]
+  },
+  "rollCalls": [
+    {
+      "rollCallId": "plenary-22-439-14-20261202:PRC_F1FC014788994A488884A73B01549E",
+      "billName": "2027년도 예산안",
+      "committeeName": "본회의",
+      "voteDatetime": "2026-12-02 23:38:48.0",
+      "officialSourceUrl": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_F1FC014788994A488884A73B01549E",
+      "votes": [
+        {
+          "memberId": "WI719547",
+          "voteCode": "no"
+        },
+        {
+          "memberId": "04T3751T",
+          "voteCode": "yes"
+        },
+        {
+          "memberId": "TCP9838Y",
+          "voteCode": "no"
+        }
+      ]
+    },
+    {
+      "rollCallId": "plenary-22-439-14-20261202:PRC_CCC6C476BDCA44A2B349DB89BD5FC9",
+      "billName": "2027년도 기금운용계획안",
+      "committeeName": "본회의",
+      "voteDatetime": "2026-12-02 23:43:51.0",
+      "officialSourceUrl": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_CCC6C476BDCA44A2B349DB89BD5FC9",
+      "votes": [
+        {
+          "memberId": "WI719547",
+          "voteCode": "abstain"
+        },
+        {
+          "memberId": "04T3751T",
+          "voteCode": "yes"
+        },
+        {
+          "memberId": "TCP9838Y",
+          "voteCode": "no"
+        }
+      ]
+    },
+    {
+      "rollCallId": "plenary-22-439-14-20261202:PRC_E7AA471279F64763B8377757FF2E63",
+      "billName": "2027년도 임대형 민자사업(BTL) 한도액안",
+      "committeeName": "본회의",
+      "voteDatetime": "2026-12-02 23:46:51.0",
+      "officialSourceUrl": "http://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_E7AA471279F64763B8377757FF2E63",
+      "votes": [
+        {
+          "memberId": "WI719547",
+          "voteCode": "yes"
+        },
+        {
+          "memberId": "04T3751T",
+          "voteCode": "yes"
+        },
+        {
+          "memberId": "TCP9838Y",
+          "voteCode": "yes"
+        }
+      ]
+    }
+  ]
+}

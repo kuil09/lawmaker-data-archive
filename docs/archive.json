@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "kind": "pilot",
+  "sessions": [
+    {
+      "date": "2026-12-02",
+      "assemblyNo": 22,
+      "sessionNo": 439,
+      "meetingNo": 14,
+      "path": "sessions/22/439/14/2026-12-02.json",
+      "rollCallCount": 3,
+      "memberCount": 3
+    }
+  ]
+}
