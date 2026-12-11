@@ -1,0 +1,77 @@
+name: Validate isolated data payload
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/stage-data.yml'
+permissions:
+  contents: read
+concurrency:
+  group: pages-data-staging
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: kuil09/lawmaker-monitor-data
+          ref: 374af91722d360a2b2803073f9699bf71f5647c0
+          path: source-data
+          persist-credentials: false
+          sparse-checkout: |
+            exports
+            curated
+            manifests
+      - name: Prepare candidate and verify preserved contracts
+        run: |
+          python - <<'PY'
+          import hashlib, json, shutil
+          from pathlib import Path
+          source = Path('source-data')
+          site = Path('site')
+          shutil.copytree('docs', site)
+          target = site / 'staging'
+          for root in ['manifests', 'exports']:
+              shutil.copytree(source / root, target / root)
+          manifest = json.loads((source / 'manifests/latest.json').read_text())
+          datasets = manifest['datasets']
+          assert len(datasets) == 14
+          for row in datasets.values():
+              rel = Path(row['path'])
+              assert rel.parts[0] == 'curated' and '..' not in rel.parts
+              (target / rel).parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(source / rel, target / rel)
+              assert hashlib.file_digest((target / rel).open('rb'), 'sha256').hexdigest() == row['checksumSha256'], rel
+          nested = [json.loads((target / 'exports' / name / 'index.json').read_text()) for name in ['hexmap_static', 'constituency_boundaries']]
+          shards = {p['path'] for index in nested for p in index['provinces']}
+          assert len(shards) == 34 and all((target / p).is_file() for p in shards)
+          for p in ['exports/vote_minutes_opinions.json','exports/member_statement_summaries/index.json','exports/member_statement_summaries/WI719547.json','manifests/minutes_summary_state.json']:
+              assert (target / p).stat().st_size > 0, p
+          total = sum(x.stat().st_size for x in site.rglob('*') if x.is_file())
+          print(f'Staged site: {total:,} bytes. 14 verified Parquet checksums and 34 provincial files.')
+          assert total < 1_000_000_000, total
+          audit = {'sourceCommit': '374af91722d360a2b2803073f9699bf71f5647c0', 'snapshotId': manifest['snapshotId'], 'candidateBytes': total, 'validatedDatasets': len(datasets), 'validatedProvinceFiles': len(shards), 'rawMirrorsIncluded': False, 'productionChanged': False}
+          (target / 'audit.json').write_text(json.dumps(audit, ensure_ascii=False, indent=2)+'\n')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
